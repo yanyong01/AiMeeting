@@ -1,0 +1,26 @@
+node_modules/
+dist/
+release/
+output/
+*.log
+*.sqlite*
+.env*
+!.env.example
+.playwright-cli/
+
+# Local build and distribution artifacts
+/release-*/
+/SHA256SUMS
+/bundled-config.json
+
+# Local agent state, handoffs, and working notes
+/.agents/
+/.claude/
+/.codex/
+/.serena/
+/AGENTS.md
+/docs/*
+!/docs/ai-moderator.md
+!/docs/maintenance.md
+!/docs/meeting-deliverables.md
+!/docs/meeting-learning.md

@@ -1,0 +1,10 @@
+import { spawn } from 'node:child_process';
+import { createServer } from 'vite';
+import { build } from 'esbuild';
+import electron from 'electron';
+const server = await createServer(); await server.listen();
+await build({ entryPoints: ['src/main/index.ts'], outfile: 'dist/main/index.cjs', bundle: true, platform: 'node', target: 'node24', format: 'cjs', external: ['electron','pdf-parse','mammoth'] });
+await build({ entryPoints: ['src/main/preload.ts'], outfile: 'dist/main/preload.cjs', bundle: true, platform: 'node', target: 'node24', format: 'cjs', external: ['electron'] });
+const child = spawn(electron, ['.'], { stdio: 'inherit', env: { ...process.env, ROUNDTABLE_DEV_URL: 'http://127.0.0.1:5173' } });
+child.on('exit', async code => { await server.close(); process.exit(code || 0); });
+process.on('SIGINT', () => child.kill());
