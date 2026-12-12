@@ -4,7 +4,7 @@
   "private": true,
   "description": "圆桌 AI — 多角色协作会议桌面应用",
   "author": "Roundtable",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "main": "dist/main/index.cjs",
   "engines": {
